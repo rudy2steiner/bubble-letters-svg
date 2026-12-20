@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bubble letters SVG · Lettering workbench</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#192538;font:17px/1.5 system-ui;margin:0}main{width:min(94%,960px);margin:5vh auto;padding:0 8px}header,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}header{font-size:14px;border-bottom:1px solid #b6bfd0;padding-bottom:18px}b{letter-spacing:.1em}h1{font-size:clamp(36px,6vw,65px);letter-spacing:-.05em;line-height:1.05;margin:36px 0 12px}p{max-width:65ch;margin:10px 0 24px}a{color:#1545ba;text-underline-offset:4px}.preview{border:1px solid #bbc4d1;background:white;border-radius:15px;display:grid;place-items:center;height:clamp(190px,31vw,310px);padding:12px;overflow:hidden}.preview svg{width:100%;height:100%;min-height:0}.tools{margin:20px 0;padding:20px;background:#e4eaff;border-radius:15px}label{display:grid;gap:7px;font-size:15px;font-weight:650;flex:1 1 170px}input{min-width:0;width:100%;font:inherit;accent-color:#1644ca;height:44px}input[type=text]{border:1px solid #8795b4;border-radius:7px;padding:10px;letter-spacing:.06em}button{cursor:pointer;font:inherit;background:#173fb8;color:white;border:none;padding:12px 20px;border-radius:9px;align-self:end;font-weight:650}button:disabled{opacity:.4}button:hover{background:#122d82}footer{margin:32px 0;font-size:15px}small{color:#4a556a}h2{font-size:21px;margin-bottom:0}@media(max-width:540px){.tools{gap:12px}button{width:100%}}@media print{body{background:white}main>:not(.preview){display:none}.preview{border:0}}
+</style>
+<main>
+<header><b>LETTERING WORKBENCH</b><a href="https://github.com/rudy2steiner/bubble-letters-svg">Python source ↗</a></header>
+<h1>Draw bubble letters</h1>
+<p>Turn a short phrase into a printable SVG. Each letter is drawn with two rounded strokes. No fonts or sign-in required.</p>
+<div class="preview" id="art"></div>
+<div class="tools">
+<label>Your text<input id="word" type="text" value="BLOOM" maxlength="18" autocomplete="off" aria-describedby="tip"></label>
+<label><span>Letter gap · <output id="size">2</output></span><input id="gap" type="range" min="0" max="10" value="2"></label>
+<button id="save">Download SVG ↓</button>
+</div>
+<small id="tip" role="status"></small>
+<h2>Try a spacing test</h2>
+<p>Type WAVE and compare gaps of 0 and 4. Look at the white triangles between the slanted strokes. Now try HILL with the same settings. Which word needs more breathing room?</p>
+<footer><span>For hand-drawing lessons, visit <a href="https://www.bubbleletteralphabet.com/">Bubble Letter Alphabet</a>.</span><small>Rudy Steiner</small></footer>
+</main>
+<script>
+const glyphs={"A": "M0 10L3 0 6 10M1.5 6H4.5", "B": "M0 0V10H3C7 10 7 5 3 5H0 3C7 5 7 0 3 0Z", "C": "M6 1Q0 -3 0 5T6 9", "D": "M0 0V10H2Q6 10 6 5T2 0Z", "E": "M6 0H0V10H6M0 5H5", "F": "M6 0H0V10M0 5H5", "G": "M6 1Q0 -3 0 5T6 9V6H4", "H": "M0 0V10M6 0V10M0 5H6", "I": "M1 0H5M3 0V10M1 10H5", "J": "M6 0V7C6 11 0 11 0 7", "K": "M0 0V10M6 0L0 5 6 10", "L": "M0 0V10H6", "M": "M0 10V0L3 6 6 0V10", "N": "M0 10V0L6 10V0", "O": "M3 0C-1 0 -1 10 3 10S7 0 3 0Z", "P": "M0 10V0H3C7 0 7 5 3 5H0", "Q": "M3 0C-1 0 -1 10 3 10S7 0 3 0ZM4 8L6 10", "R": "M0 10V0H3C7 0 7 5 3 5H0L6 10", "S": "M6 1C1 -2 -3 3 3 5S5 12 0 9", "T": "M0 0H6M3 0V10", "U": "M0 0V7C0 11 6 11 6 7V0", "V": "M0 0L3 10 6 0", "W": "M0 0L1 10 3 4 5 10 6 0", "X": "M0 0L6 10M6 0L0 10", "Y": "M0 0L3 5 6 0M3 5V10", "Z": "M0 0H6L0 10H6"};
+function render(text,gap){
+  if(!/^[a-zA-Z ]+$/.test(text)||!text.trim())return '';
+  const word=text.trim().toUpperCase(),pitch=9+gap,width=(word.length-1)*pitch+13;
+  const lines=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 18" fill="none" stroke-linejoin="round" stroke-linecap="round">`,`<title>${word}</title>`];
+  [...word].forEach((c,i)=>{
+    if(c===' ')return;
+    lines.push(`<g transform="translate(${4+i*pitch} 4)">`);
+    for(const [color,weight] of [['#192538',3],['white',2.3]])lines.push(`<path d="${glyphs[c]}" stroke="${color}" stroke-width="${weight}"/>`);
+    lines.push('</g>');
+  });
+  return lines.concat('</svg>').join('\n');
+}
+const byId=id=>document.getElementById(id);
+const word=byId('word'),gap=byId('gap'),save=byId('save');
+function refresh(){
+  const svg=render(word.value,Number(gap.value));
+  byId('art').innerHTML=svg;
+  byId('size').textContent=gap.value;
+  save.disabled=!svg;
+  byId('tip').textContent=svg?'A–Z and spaces · Up to 18 characters · Your text stays in this browser.':'Enter at least one letter. Use A–Z and spaces only.';
+}
+word.oninput=gap.oninput=refresh;
+save.onclick=()=>{
+  const data=render(word.value,Number(gap.value));
+  if(!data)return;
+  const url=URL.createObjectURL(new Blob([data],{type:'image/svg+xml'}));
+  const a=document.createElement('a');
+  a.href=url;a.download=word.value.trim().toLowerCase().replace(/ +/g,'-')+'.svg';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+refresh();
+</script>
+</html>
