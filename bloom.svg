@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 18" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>BLOOM</title>
+<g transform="translate(4 4)">
+<path d="M0 0V10H3C7 10 7 5 3 5H0 3C7 5 7 0 3 0Z" stroke="#192538" stroke-width="3"/>
+<path d="M0 0V10H3C7 10 7 5 3 5H0 3C7 5 7 0 3 0Z" stroke="white" stroke-width="2.3"/>
+</g>
+<g transform="translate(15 4)">
+<path d="M0 0V10H6" stroke="#192538" stroke-width="3"/>
+<path d="M0 0V10H6" stroke="white" stroke-width="2.3"/>
+</g>
+<g transform="translate(26 4)">
+<path d="M3 0C-1 0 -1 10 3 10S7 0 3 0Z" stroke="#192538" stroke-width="3"/>
+<path d="M3 0C-1 0 -1 10 3 10S7 0 3 0Z" stroke="white" stroke-width="2.3"/>
+</g>
+<g transform="translate(37 4)">
+<path d="M3 0C-1 0 -1 10 3 10S7 0 3 0Z" stroke="#192538" stroke-width="3"/>
+<path d="M3 0C-1 0 -1 10 3 10S7 0 3 0Z" stroke="white" stroke-width="2.3"/>
+</g>
+<g transform="translate(48 4)">
+<path d="M0 10V0L3 6 6 0V10" stroke="#192538" stroke-width="3"/>
+<path d="M0 10V0L3 6 6 0V10" stroke="white" stroke-width="2.3"/>
+</g>
+</svg>
